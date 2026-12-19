@@ -146,6 +146,23 @@ footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padd
 .wa-float:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(37,211,102,.5);}
 .wa-float svg{width:30px;height:30px;fill:white;}
 
+
+/* PRIVACY */
+.privacy-link{color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:color .2s;}
+.privacy-link:hover{color:var(--gold-light);}
+#cookie-link{color:var(--gold-light);font-size:.75rem;white-space:nowrap;}
+#privacy-modal{position:fixed;inset:0;z-index:20001;background:rgba(20,18,15,.75);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+#privacy-modal.open{display:flex;}
+.privacy-box{position:relative;background:var(--cream);color:var(--dark);max-width:760px;width:100%;max-height:88vh;overflow-y:auto;border-radius:4px;padding:44px 40px;box-shadow:0 24px 80px rgba(0,0,0,.45);text-align:left;}
+.privacy-box h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:6px;}
+.privacy-box h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;margin:24px 0 8px;color:var(--dark);}
+.privacy-box p{margin-bottom:12px;}
+.privacy-box p,.privacy-box li{font-size:.9rem;line-height:1.75;color:var(--mid);}
+.privacy-box ul{padding-left:20px;margin:6px 0;}
+.privacy-box .priv-date{font-size:.75rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;}
+#privacy-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;background:var(--sand);border:none;cursor:pointer;font-size:1rem;color:var(--dark);}
+@media(max-width:600px){.privacy-box{padding:36px 22px;}}
+
 /* COOKIE */
 #cookie-bar{position:fixed;bottom:0;left:0;right:0;z-index:10000;background:rgba(30,28,25,0.96);color:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 32px;font-size:.78rem;font-family:'DM Sans',sans-serif;border-top:1px solid rgba(184,150,90,.3);backdrop-filter:blur(8px);flex-wrap:wrap;transition:transform .4s ease;}
 #cookie-bar p{margin:0;line-height:1.6;flex:1;min-width:220px;}
@@ -451,7 +468,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padd
             <div class="contact-icon">&#9993;&#65039;</div>
             <div class="contact-item-text">
               <h5 data-it="Email" data-en="Email">Email</h5>
-              <span class="visible-email" id="email-display"></span>
+              <span class="visible-email" id="email-display" data-no-translate></span>
             </div>
           </div>
           <div class="contact-item">
@@ -476,7 +493,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padd
 
 <!-- FOOTER -->
 <footer>
-  <p>&#169; 2025 MDS Properties &nbsp;&middot;&nbsp; <span id="footer-email" style="color:rgba(255,255,255,.45)"></span> &nbsp;&middot;&nbsp; mdsproperties.it</p>
+  <p>&#169; 2025 MDS Properties &nbsp;&middot;&nbsp; <span id="footer-email" data-no-translate style="color:rgba(255,255,255,.45)"></span> &nbsp;&middot;&nbsp; mdsproperties.it &nbsp;&middot;&nbsp; <a href="#privacy" class="privacy-link" onclick="openPrivacy(event)" data-it="Privacy e Cookie" data-en="Privacy &amp; Cookies">Privacy e Cookie</a></p>
   <p style="margin-top:8px;font-size:.72rem;opacity:.6">Mds Properties and Consulting &nbsp;&middot;&nbsp; IT15337781007 di Massimiliano De Santis</p>
 </footer>
 
@@ -496,13 +513,53 @@ footer{background:var(--dark);color:rgba(255,255,255,.45);text-align:center;padd
   </svg>
 </a>
 
+<!-- INFORMATIVA PRIVACY / COOKIE -->
+<div id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" onclick="if(event.target===this)closePrivacy()">
+  <div class="privacy-box">
+    <button id="privacy-close" onclick="closePrivacy()" aria-label="Close">&#x2715;</button>
+    <h2 id="privacy-title" data-it="Informativa Privacy e Cookie" data-en="Privacy &amp; Cookie Policy">Informativa Privacy e Cookie</h2>
+    <p class="priv-date" data-it="Ultimo aggiornamento: dicembre 2026" data-en="Last updated: December 2026">Ultimo aggiornamento: dicembre 2026</p>
+<h3 data-it="1. Titolare del trattamento" data-en="1. Data controller">1. Titolare del trattamento</h3>
+<p data-it="Il titolare del trattamento è Massimiliano De Santis, ditta individuale &lt;strong&gt;Mds Properties and Consulting&lt;/strong&gt; (P. IVA IT15337781007), sito mdsproperties.it. Per qualsiasi richiesta relativa ai tuoi dati puoi scrivere all&#x27;indirizzo email indicato nella sezione Contatti." data-en="The data controller is Massimiliano De Santis, sole proprietorship &lt;strong&gt;Mds Properties and Consulting&lt;/strong&gt; (VAT no. IT15337781007), website mdsproperties.it. For any request regarding your data you can write to the email address shown in the Contact section.">Il titolare del trattamento è Massimiliano De Santis, ditta individuale <strong>Mds Properties and Consulting</strong> (P. IVA IT15337781007), sito mdsproperties.it. Per qualsiasi richiesta relativa ai tuoi dati puoi scrivere all'indirizzo email indicato nella sezione Contatti.</p>
+<h3 data-it="2. Dati trattati" data-en="2. Data processed">2. Dati trattati</h3>
+<p data-it="Il sito è una vetrina informativa: non contiene moduli di registrazione né di contatto e non richiede dati personali per la navigazione. I dati personali (nome, email, numero di telefono, contenuto del messaggio) vengono trattati solo se scegli di contattarci via email, telefono o WhatsApp, esclusivamente per rispondere alla tua richiesta." data-en="The website is an informational showcase: it has no registration or contact forms and does not require personal data to browse. Personal data (name, email, phone number, message content) is processed only if you choose to contact us by email, phone or WhatsApp, solely to reply to your request.">Il sito è una vetrina informativa: non contiene moduli di registrazione né di contatto e non richiede dati personali per la navigazione. I dati personali (nome, email, numero di telefono, contenuto del messaggio) vengono trattati solo se scegli di contattarci via email, telefono o WhatsApp, esclusivamente per rispondere alla tua richiesta.</p>
+<p data-it="Come per ogni sito, il fornitore di hosting (GitHub Pages) può registrare dati tecnici di navigazione, come l&#x27;indirizzo IP, per ragioni di sicurezza e funzionamento del servizio." data-en="As with any website, the hosting provider (GitHub Pages) may record technical browsing data, such as the IP address, for security and service operation purposes.">Come per ogni sito, il fornitore di hosting (GitHub Pages) può registrare dati tecnici di navigazione, come l'indirizzo IP, per ragioni di sicurezza e funzionamento del servizio.</p>
+<h3 data-it="3. Cookie e archiviazione locale" data-en="3. Cookies and local storage">3. Cookie e archiviazione locale</h3>
+<p data-it="Il sito utilizza esclusivamente strumenti tecnici, che non richiedono consenso preventivo e non profilano gli utenti:" data-en="The website uses technical tools only, which do not require prior consent and do not profile users:">Il sito utilizza esclusivamente strumenti tecnici, che non richiedono consenso preventivo e non profilano gli utenti:</p>
+<ul><li data-it="&lt;strong&gt;mds_cookie&lt;/strong&gt;: ricorda che hai chiuso il banner informativo." data-en="&lt;strong&gt;mds_cookie&lt;/strong&gt;: remembers that you closed the information banner."><strong>mds_cookie</strong>: ricorda che hai chiuso il banner informativo.</li><li data-it="&lt;strong&gt;Preferenza e cache di traduzione&lt;/strong&gt;: memorizzano nel tuo browser la lingua scelta e le traduzioni già effettuate, per velocizzare la navigazione." data-en="&lt;strong&gt;Language preference and translation cache&lt;/strong&gt;: store in your browser the chosen language and translations already made, to speed up browsing."><strong>Preferenza e cache di traduzione</strong>: memorizzano nel tuo browser la lingua scelta e le traduzioni già effettuate, per velocizzare la navigazione.</li></ul>
+<p data-it="Non utilizziamo cookie di profilazione né di marketing, né strumenti di analisi statistica." data-en="We do not use profiling or marketing cookies, nor statistical analytics tools.">Non utilizziamo cookie di profilazione né di marketing, né strumenti di analisi statistica.</p>
+<h3 data-it="4. Servizi di terze parti" data-en="4. Third-party services">4. Servizi di terze parti</h3>
+<p data-it="Per funzionare, il sito carica risorse da servizi esterni: font (Google Fonts), immagini (Unsplash, ImageKit) e, quando scegli una lingua diversa da italiano e inglese, il servizio di traduzione automatica (Google Translate, MyMemory), al quale vengono inviati solo i testi pubblici del sito, non dati personali. Questi fornitori possono ricevere il tuo indirizzo IP e trattarlo secondo le proprie informative. Il pulsante WhatsApp e i link ai siti Le Stanze di Sharm, MDS Apartments e Sereno Vacanze portano a servizi esterni con proprie politiche privacy." data-en="To work, the website loads resources from external services: fonts (Google Fonts), images (Unsplash, ImageKit) and, when you choose a language other than Italian or English, the automatic translation service (Google Translate, MyMemory), which receives only the site&#x27;s public texts, not personal data. These providers may receive your IP address and process it under their own policies. The WhatsApp button and the links to Le Stanze di Sharm, MDS Apartments and Sereno Vacanze lead to external services with their own privacy policies.">Per funzionare, il sito carica risorse da servizi esterni: font (Google Fonts), immagini (Unsplash, ImageKit) e, quando scegli una lingua diversa da italiano e inglese, il servizio di traduzione automatica (Google Translate, MyMemory), al quale vengono inviati solo i testi pubblici del sito, non dati personali. Questi fornitori possono ricevere il tuo indirizzo IP e trattarlo secondo le proprie informative. Il pulsante WhatsApp e i link ai siti Le Stanze di Sharm, MDS Apartments e Sereno Vacanze portano a servizi esterni con proprie politiche privacy.</p>
+<h3 data-it="5. Base giuridica e conservazione" data-en="5. Legal basis and retention">5. Base giuridica e conservazione</h3>
+<p data-it="I dati forniti spontaneamente quando ci contatti sono trattati per rispondere alla tua richiesta (art. 6.1.b e 6.1.f GDPR) e conservati per il tempo strettamente necessario a gestirla, salvo obblighi di legge." data-en="Data you provide when contacting us is processed to answer your request (art. 6.1.b and 6.1.f GDPR) and kept only as long as strictly necessary to handle it, unless required by law.">I dati forniti spontaneamente quando ci contatti sono trattati per rispondere alla tua richiesta (art. 6.1.b e 6.1.f GDPR) e conservati per il tempo strettamente necessario a gestirla, salvo obblighi di legge.</p>
+<h3 data-it="6. I tuoi diritti" data-en="6. Your rights">6. I tuoi diritti</h3>
+<p data-it="Puoi chiedere in qualsiasi momento accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati, e la portabilità, scrivendo al titolare. Hai inoltre diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it)." data-en="You may at any time request access, rectification, erasure, restriction or objection to the processing of your data, and portability, by writing to the controller. You also have the right to lodge a complaint with the Italian Data Protection Authority (garanteprivacy.it).">Puoi chiedere in qualsiasi momento accesso, rettifica, cancellazione, limitazione od opposizione al trattamento dei tuoi dati, e la portabilità, scrivendo al titolare. Hai inoltre diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+  </div>
+</div>
+
 <!-- COOKIE BANNER -->
 <div id="cookie-bar">
   <p id="cookie-text">Questo sito utilizza cookie tecnici per garantire il corretto funzionamento. Continuando la navigazione accetti il loro utilizzo.</p>
+  <a href="#privacy" class="privacy-link" id="cookie-link" onclick="openPrivacy(event)" data-it="Informativa privacy e cookie" data-en="Privacy &amp; cookie policy">Informativa privacy e cookie</a>
   <button id="cookie-accept" onclick="acceptCookie()">OK</button>
 </div>
 
 <script>
+// ── PRIVACY ──
+function openPrivacy(e){
+  if(e) e.preventDefault();
+  var m=document.getElementById('privacy-modal');
+  if(m){ m.classList.add('open'); m.querySelector('.privacy-box').scrollTop=0; }
+  try{ history.replaceState(null,'','#privacy'); }catch(x){}
+}
+function closePrivacy(){
+  var m=document.getElementById('privacy-modal');
+  if(m) m.classList.remove('open');
+  try{ if(location.hash==='#privacy') history.replaceState(null,'',location.pathname+location.search); }catch(x){}
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePrivacy(); });
+window.addEventListener('load',function(){ if(location.hash==='#privacy') openPrivacy(); });
+
 // ── POPUP ──
 function closePopup() {
   var ov = document.getElementById('popup-overlay');
@@ -519,10 +576,18 @@ document.getElementById('popup-overlay').addEventListener('click', function(e){
 (function(){
   var parts = ['desantismassimiliano1979','gmail','com'];
   var addr  = parts[0] + String.fromCharCode(64) + parts[1] + '.' + parts[2];
-  var el1 = document.getElementById('email-display');
-  if(el1) el1.textContent = addr;
-  var el2 = document.getElementById('footer-email');
-  if(el2) el2.textContent = addr;
+  function mk(el,inherit){
+    if(!el) return;
+    el.textContent='';
+    var a=document.createElement('a');
+    a.href='mailto:'+addr;
+    a.textContent=addr;
+    a.setAttribute('data-no-translate','');
+    if(inherit){ a.style.color='inherit'; a.style.textDecoration='none'; }
+    el.appendChild(a);
+  }
+  mk(document.getElementById('email-display'),false);
+  mk(document.getElementById('footer-email'),true);
 })();
 
 // ── SISTEMA 9 LINGUE ──
